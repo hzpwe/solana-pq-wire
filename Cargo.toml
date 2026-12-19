@@ -1,0 +1,28 @@
+[package]
+name = "solana-pq-wire"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust lossless wire codec, epoch pubkey interning, and witness pruning for Solana post-quantum (ML-DSA-44 & Falcon-512) transactions"
+repository = "https://github.com/hzpwe/solana-pq-wire"
+keywords = ["solana", "post-quantum", "ml-dsa", "falcon", "compression"]
+categories = ["cryptography", "compression", "no-std"]
+
+[features]
+default = ["std"]
+std = ["blake3/std"]
+
+[dependencies]
+blake3 = { version = "1.5", default-features = false, features = ["pure"] }
+
+[dev-dependencies]
+fips204 = "0.5.1"
+fn-dsa = "0.4.0"
+rand = "0.8"
+rand_chacha = "0.3"
+rayon = "1.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
